@@ -13,14 +13,14 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/zlh-428/open-maestri/releases/latest"><img src="https://img.shields.io/github/v/release/zlh-428/open-maestri?style=flat-square&label=release&color=blue" alt="Latest Release"></a>
-  <a href="https://github.com/zlh-428/open-maestri/stargazers"><img src="https://img.shields.io/github/stars/zlh-428/open-maestri?style=flat-square&color=yellow" alt="Stars"></a>
+  <a href="https://github.com/pedrotecinf/open-maestri/releases/latest"><img src="https://img.shields.io/github/v/release/pedrotecinf/open-maestri?style=flat-square&label=release&color=blue" alt="Latest Release"></a>
+  <a href="https://github.com/pedrotecinf/open-maestri/stargazers"><img src="https://img.shields.io/github/stars/pedrotecinf/open-maestri?style=flat-square&color=yellow" alt="Stars"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL%20v3-green?style=flat-square" alt="License: GPL v3"></a>
-  <a href="https://github.com/zlh-428/open-maestri/actions"><img src="https://img.shields.io/github/actions/workflow/status/zlh-428/open-maestri/ci.yml?style=flat-square&label=CI" alt="CI"></a>
+  <a href="https://github.com/pedrotecinf/open-maestri/actions"><img src="https://img.shields.io/github/actions/workflow/status/pedrotecinf/open-maestri/ci.yml?style=flat-square&label=CI" alt="CI"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/zlh-428/open-maestri/releases">下载</a> &middot;
+  <a href="https://github.com/pedrotecinf/open-maestri/releases">下载</a> &middot;
   <a href="#quick-start">快速开始</a> &middot;
   <a href="#how-it-works">工作原理</a> &middot;
   <a href="#omaestri-cli">CLI 参考</a> &middot;
@@ -57,7 +57,7 @@ open-maestri 是专为 Agentic AI 时代打造的**画布式编排层**。它不
 
 ### 方式一：下载安装包
 
-从 [GitHub Releases](https://github.com/zlh-428/open-maestri/releases) 下载最新 `.dmg`。
+从 [GitHub Releases](https://github.com/pedrotecinf/open-maestri/releases) 下载最新 `.dmg`。
 
 > **macOS Gatekeeper 提示** — 由于构建未经 Apple 公证，首次启动时 macOS 可能弹出安全警告。可通过以下任一方式绕过：
 >
@@ -71,7 +71,7 @@ open-maestri 是专为 Agentic AI 时代打造的**画布式编排层**。它不
 ### 方式二：从源码构建
 
 ```bash
-git clone https://github.com/zlh-428/open-maestri.git
+git clone https://github.com/pedrotecinf/open-maestri.git
 cd open-maestri
 open Package.swift   # 在 Xcode 中打开 — 点击 Run
 ```
@@ -277,7 +277,7 @@ swift test
 <summary>点击展开</summary>
 
 ```
-我遇到了 open-maestri (https://github.com/zlh-428/open-maestri) 的问题。
+我遇到了 open-maestri (https://github.com/pedrotecinf/open-maestri) 的问题。
 
 请帮我提交一个 GitHub Issue。执行以下步骤：
 
@@ -297,7 +297,7 @@ swift test
    - 正文包含以下分区：**环境信息**、**问题描述**、**复现步骤**、**期望行为 vs 实际行为**
    - 如适用，添加 "bug" 标签
 
-仓库：zlh-428/open-maestri
+仓库：pedrotecinf/open-maestri
 ```
 
 </details>
@@ -306,11 +306,11 @@ swift test
 
 ## Star History
 
-<a href="https://www.star-history.com/?type=date&repos=zlh-428%2Fopen-maestri">
+<a href="https://www.star-history.com/?type=date&repos=pedrotecinf%2Fopen-maestri">
  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=zlh-428/open-maestri&type=date&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=zlh-428/open-maestri&type=date&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=zlh-428/open-maestri&type=date&legend=top-left" />
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=pedrotecinf/open-maestri&type=date&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=pedrotecinf/open-maestri&type=date&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=pedrotecinf/open-maestri&type=date&legend=top-left" />
  </picture>
 </a>
 

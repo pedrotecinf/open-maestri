@@ -24,7 +24,7 @@ The App stores workspace data, preferences, and terminal scrollback locally unde
 ### Contact
 
 If you have any questions about this privacy policy, please open an issue at:  
-https://github.com/zlh-428/open-maestri/issues
+https://github.com/pedrotecinf/open-maestri/issues
 
 ---
 
@@ -50,4 +50,4 @@ open-maestri（"本应用"）是一款 macOS 上的开源多智能体编排画�
 ### 联系方式
 
 如果您对本隐私政策有任何疑问，请在以下地址提交 issue：  
-https://github.com/zlh-428/open-maestri/issues
+https://github.com/pedrotecinf/open-maestri/issues

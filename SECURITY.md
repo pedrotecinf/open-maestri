@@ -16,7 +16,7 @@ We only provide security fixes for the **latest release**. Please upgrade before
 Instead, use one of the following private channels:
 
 - **GitHub Private Security Advisory** (preferred):  
-  [https://github.com/zlh-428/open-maestri/security/advisories/new](https://github.com/zlh-428/open-maestri/security/advisories/new)
+  [https://github.com/pedrotecinf/open-maestri/security/advisories/new](https://github.com/pedrotecinf/open-maestri/security/advisories/new)
 
 ### What to Include
 
