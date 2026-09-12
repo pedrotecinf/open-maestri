@@ -27,4 +27,4 @@ assignees: ''
 
 ---
 
-> **Tip:** Check the [Roadmap](https://github.com/zlh-428/open-maestri/blob/main/docs/roadmap.md) first — your feature may already be planned!
+> **Tip:** Check the [Roadmap](https://github.com/pedrotecinf/open-maestri/blob/main/docs/roadmap.md) first — your feature may already be planned!

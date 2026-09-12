@@ -13,14 +13,14 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/zlh-428/open-maestri/releases/latest"><img src="https://img.shields.io/github/v/release/zlh-428/open-maestri?style=flat-square&label=release&color=blue" alt="Latest Release"></a>
-  <a href="https://github.com/zlh-428/open-maestri/stargazers"><img src="https://img.shields.io/github/stars/zlh-428/open-maestri?style=flat-square&color=yellow" alt="Stars"></a>
+  <a href="https://github.com/pedrotecinf/open-maestri/releases/latest"><img src="https://img.shields.io/github/v/release/pedrotecinf/open-maestri?style=flat-square&label=release&color=blue" alt="Latest Release"></a>
+  <a href="https://github.com/pedrotecinf/open-maestri/stargazers"><img src="https://img.shields.io/github/stars/pedrotecinf/open-maestri?style=flat-square&color=yellow" alt="Stars"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL%20v3-green?style=flat-square" alt="License: GPL v3"></a>
-  <a href="https://github.com/zlh-428/open-maestri/actions"><img src="https://img.shields.io/github/actions/workflow/status/zlh-428/open-maestri/ci.yml?style=flat-square&label=CI" alt="CI"></a>
+  <a href="https://github.com/pedrotecinf/open-maestri/actions"><img src="https://img.shields.io/github/actions/workflow/status/pedrotecinf/open-maestri/ci.yml?style=flat-square&label=CI" alt="CI"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/zlh-428/open-maestri/releases">Download</a> &middot;
+  <a href="https://github.com/pedrotecinf/open-maestri/releases">Download</a> &middot;
   <a href="#quick-start">Quick Start</a> &middot;
   <a href="#how-it-works">How It Works</a> &middot;
   <a href="#omaestri-cli">CLI Reference</a> &middot;
@@ -57,7 +57,7 @@ Place terminals, AI agents, Markdown notes, file browsers, and embedded browsers
 
 ### Option 1: Download
 
-Grab the latest `.dmg` from [GitHub Releases](https://github.com/zlh-428/open-maestri/releases).
+Grab the latest `.dmg` from [GitHub Releases](https://github.com/pedrotecinf/open-maestri/releases).
 
 > **macOS Gatekeeper notice** — Because this build is not notarized by Apple, macOS may show a security warning on first launch. To bypass it, use either method:
 >
@@ -71,7 +71,7 @@ Grab the latest `.dmg` from [GitHub Releases](https://github.com/zlh-428/open-ma
 ### Option 2: Build from Source
 
 ```bash
-git clone https://github.com/zlh-428/open-maestri.git
+git clone https://github.com/pedrotecinf/open-maestri.git
 cd open-maestri
 open Package.swift   # Opens in Xcode — hit Run
 ```
@@ -277,7 +277,7 @@ Copy this prompt into your agent (Claude Code, Codex, etc.) to auto-generate a w
 <summary>Click to expand</summary>
 
 ```
-I'm having an issue with open-maestri (https://github.com/zlh-428/open-maestri).
+I'm having an issue with open-maestri (https://github.com/pedrotecinf/open-maestri).
 
 Please help me file a GitHub issue. Do the following:
 
@@ -297,7 +297,7 @@ Please help me file a GitHub issue. Do the following:
    - Body with sections: **Environment**, **Description**, **Steps to Reproduce**, **Expected vs Actual Behavior**
    - Add label "bug" if applicable
 
-Repository: zlh-428/open-maestri
+Repository: pedrotecinf/open-maestri
 ```
 
 </details>
@@ -306,11 +306,11 @@ Repository: zlh-428/open-maestri
 
 ## Star History
 
-<a href="https://www.star-history.com/?type=date&repos=zlh-428%2Fopen-maestri">
+<a href="https://www.star-history.com/?type=date&repos=pedrotecinf%2Fopen-maestri">
  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=zlh-428/open-maestri&type=date&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=zlh-428/open-maestri&type=date&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=zlh-428/open-maestri&type=date&legend=top-left" />
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=pedrotecinf/open-maestri&type=date&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=pedrotecinf/open-maestri&type=date&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=pedrotecinf/open-maestri&type=date&legend=top-left" />
  </picture>
 </a>
 
