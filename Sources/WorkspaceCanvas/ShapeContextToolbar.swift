@@ -44,12 +44,12 @@ struct ShapeContextToolbar: View {
         .padding(.vertical, 5)
         .background(
             RoundedRectangle(cornerRadius: 10)
-                .fill(.white)
+                .fill(Theme.surface)
                 .shadow(color: .black.opacity(0.08), radius: 8, y: 2)
         )
         .overlay(
             RoundedRectangle(cornerRadius: 10)
-                .strokeBorder(Color(white: 0.9), lineWidth: 0.5)
+                .strokeBorder(Theme.surfaceBorder, lineWidth: 0.5)
         )
     }
 
@@ -120,7 +120,7 @@ struct ShapeContextToolbar: View {
         } label: {
             Image(systemName: "line.3.horizontal")
                 .font(.system(size: 13, weight: .regular))
-                .foregroundStyle(Color(white: 0.3))
+                .foregroundStyle(Theme.iconMuted)
                 .frame(width: 30, height: 26)
                 .contentShape(Rectangle())
         }
@@ -144,7 +144,7 @@ struct ShapeContextToolbar: View {
         } label: {
             Image(systemName: "square.on.square.dashed")
                 .font(.system(size: 13, weight: .regular))
-                .foregroundStyle(Color(white: 0.3))
+                .foregroundStyle(Theme.iconMuted)
                 .frame(width: 30, height: 26)
                 .contentShape(Rectangle())
         }
@@ -204,7 +204,7 @@ struct ShapeContextToolbar: View {
         Button { onDelete() } label: {
             Image(systemName: "trash")
                 .font(.system(size: 13))
-                .foregroundStyle(isDeleteHovered ? .red : Color(white: 0.35))
+                .foregroundStyle(isDeleteHovered ? .red : Theme.iconMuted)
                 .frame(width: 30, height: 30)
                 .background(
                     RoundedRectangle(cornerRadius: 5)
@@ -223,7 +223,7 @@ struct ShapeContextToolbar: View {
 
     private var toolbarSeparator: some View {
         Rectangle()
-            .fill(Color(white: 0.88))
+            .fill(Theme.divider)
             .frame(width: 1, height: 18)
             .padding(.horizontal, 3)
     }

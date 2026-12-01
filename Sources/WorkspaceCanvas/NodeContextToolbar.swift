@@ -32,12 +32,12 @@ struct NodeContextToolbar: View {
         .padding(.vertical, 5)
         .background(
             RoundedRectangle(cornerRadius: 10)
-                .fill(.white)
+                .fill(Theme.surface)
                 .shadow(color: .black.opacity(0.08), radius: 8, y: 2)
         )
         .overlay(
             RoundedRectangle(cornerRadius: 10)
-                .strokeBorder(Color(white: 0.9), lineWidth: 0.5)
+                .strokeBorder(Theme.surfaceBorder, lineWidth: 0.5)
         )
     }
 
@@ -94,7 +94,7 @@ struct ConnectionListPopover: View {
         VStack(alignment: .leading, spacing: 0) {
             Text("toolbar.connections.title".localized)
                 .font(.system(size: 13, weight: .semibold))
-                .foregroundStyle(Color(white: 0.2))
+                .foregroundStyle(Theme.icon)
                 .padding(.horizontal, 14)
                 .padding(.top, 12)
                 .padding(.bottom, 8)
@@ -124,12 +124,12 @@ private struct ConnectionRow: View {
         HStack(spacing: 8) {
             Image(systemName: item.peerIcon)
                 .font(.system(size: 12))
-                .foregroundStyle(Color(white: 0.5))
+                .foregroundStyle(Theme.iconFaint)
                 .frame(width: 16)
 
             Text(item.peerName)
                 .font(.system(size: 13))
-                .foregroundStyle(Color(white: 0.2))
+                .foregroundStyle(Theme.icon)
                 .lineLimit(1)
 
             Spacer()
@@ -139,7 +139,7 @@ private struct ConnectionRow: View {
             } label: {
                 Image(systemName: "xmark.circle.fill")
                     .font(.system(size: 14))
-                    .foregroundStyle(Color(white: isHovered ? 0.4 : 0.65))
+                    .foregroundStyle((isHovered ? Theme.iconMuted : Theme.iconFaintest))
             }
             .buttonStyle(.plain)
             .onHover { isHovered = $0 }
@@ -167,12 +167,12 @@ struct FileTreeContextToolbar: View {
         .padding(.vertical, 5)
         .background(
             RoundedRectangle(cornerRadius: 10)
-                .fill(.white)
+                .fill(Theme.surface)
                 .shadow(color: .black.opacity(0.08), radius: 8, y: 2)
         )
         .overlay(
             RoundedRectangle(cornerRadius: 10)
-                .strokeBorder(Color(white: 0.9), lineWidth: 0.5)
+                .strokeBorder(Theme.surfaceBorder, lineWidth: 0.5)
         )
     }
 

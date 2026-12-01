@@ -544,7 +544,7 @@ struct ThemePickerView: View {
                             )
                             .overlay(
                                 RoundedRectangle(cornerRadius: 8)
-                                    .stroke(selectedThemeId == theme.id ? Color.accentColor : Color(white: 0.8), lineWidth: selectedThemeId == theme.id ? 2 : 0.5)
+                                    .stroke(selectedThemeId == theme.id ? Color.accentColor : Theme.swatchBorder, lineWidth: selectedThemeId == theme.id ? 2 : 0.5)
                             )
                         Text(theme.name)
                             .font(.system(size: 10))
@@ -582,7 +582,7 @@ struct ThemePickerView: View {
                             )
                             .overlay(
                                 RoundedRectangle(cornerRadius: 8)
-                                    .stroke(isCustomThemeSelected ? Color.accentColor : Color(white: 0.8), lineWidth: isCustomThemeSelected ? 2 : 0.5)
+                                    .stroke(isCustomThemeSelected ? Color.accentColor : Theme.swatchBorder, lineWidth: isCustomThemeSelected ? 2 : 0.5)
                             )
                     } else {
                         // 未选中自定义主题：显示虚线占位
@@ -607,7 +607,7 @@ struct ThemePickerView: View {
                             )
                             .overlay(
                                 RoundedRectangle(cornerRadius: 8)
-                                    .stroke(isCustomThemeSelected ? Color.accentColor : Color(white: 0.8), lineWidth: isCustomThemeSelected ? 2 : 0.5)
+                                    .stroke(isCustomThemeSelected ? Color.accentColor : Theme.swatchBorder, lineWidth: isCustomThemeSelected ? 2 : 0.5)
                             )
                     }
                     Text("terminal.theme.custom".localized)

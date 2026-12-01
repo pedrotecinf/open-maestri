@@ -22,6 +22,14 @@ struct GeneralSettingsView: View {
             }
 
             Section("general.section.appearance") {
+                Picker("general.appearance", selection: $state.preferences.appearance) {
+                    Text("general.appearance.system").tag("system")
+                    Text("general.appearance.light").tag("light")
+                    Text("general.appearance.dark").tag("dark")
+                }
+                .onChange(of: state.preferences.appearance) { _, mode in
+                    AppearanceManager.apply(mode)
+                }
                 Picker("general.canvas_background", selection: $state.preferences.canvasBackground) {
                     Text("general.background.dot_grid").tag("dotGrid")
                     Text("general.background.solid").tag("solid")

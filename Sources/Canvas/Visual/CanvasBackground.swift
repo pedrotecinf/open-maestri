@@ -25,6 +25,13 @@ final class CanvasBackground: NSView {
     /// 缓存当前 zoom 下的 CGPattern，避免每帧重建
     private var cachedPattern: CGPattern?
     private var cachedPatternZoom: CGFloat = 0
+    private var cachedPatternDark = false
+
+    override func viewDidChangeEffectiveAppearance() {
+        super.viewDidChangeEffectiveAppearance()
+        cachedPattern = nil
+        needsDisplay = true
+    }
 
     override func draw(_ dirtyRect: NSRect) {
         super.draw(dirtyRect)
@@ -32,7 +39,7 @@ final class CanvasBackground: NSView {
         case "dotGrid":
             drawLineGridWithPattern(in: dirtyRect)
         case "solid":
-            NSColor(white: 0.98, alpha: 1).setFill()
+            Theme.canvasSolidNS.setFill()
             dirtyRect.fill()
         case "transparent":
             NSColor.clear.setFill()
@@ -48,7 +55,7 @@ final class CanvasBackground: NSView {
         guard let ctx = NSGraphicsContext.current?.cgContext else { return }
 
         // 白色背景
-        ctx.setFillColor(NSColor.white.cgColor)
+        ctx.setFillColor(Theme.canvasNS.cgColor)
         ctx.fill(rect)
 
         let gridSpacing = Constants.canvasGridSpacing * zoom
@@ -58,12 +65,19 @@ final class CanvasBackground: NSView {
 
         // 构建或复用 pattern
         let pattern: CGPattern
-        if let cached = cachedPattern, cachedPatternZoom == zoom {
+        let dark = Theme.isDark(effectiveAppearance)
+        if let cached = cachedPattern, cachedPatternZoom == zoom, cachedPatternDark == dark {
             pattern = cached
         } else {
-            guard let newPattern = makeGridPattern(tileSize: gridSpacing) else { return }
+            // Resolve the adaptive grid colour now: the pattern callback runs outside any appearance context.
+            var lineColor = Constants.canvasGridLineColor.cgColor
+            effectiveAppearance.performAsCurrentDrawingAppearance {
+                lineColor = Constants.canvasGridLineColor.cgColor
+            }
+            guard let newPattern = makeGridPattern(tileSize: gridSpacing, lineColor: lineColor) else { return }
             cachedPattern = newPattern
             cachedPatternZoom = zoom
+            cachedPatternDark = dark
             pattern = newPattern
         }
 
@@ -83,14 +97,15 @@ final class CanvasBackground: NSView {
 
     /// 创建一个 tileSize × tileSize 的网格 pattern tile
     /// tile 内容：右边缘竖线 + 底边缘横线（平铺后形成完整网格）
-    private func makeGridPattern(tileSize: CGFloat) -> CGPattern? {
+    private func makeGridPattern(tileSize: CGFloat, lineColor: CGColor) -> CGPattern? {
         var callbacks = CGPatternCallbacks(
             version: 0,
             drawPattern: { info, ctx in
                 guard let info else { return }
-                let size = info.load(as: CGFloat.self)
+                let tile = info.load(as: GridTileInfo.self)
+                let size = tile.size
                 let lineWidth = Constants.canvasGridLineWidth
-                let color = Constants.canvasGridLineColor.cgColor
+                let color = tile.color
 
                 ctx.setStrokeColor(color)
                 ctx.setLineWidth(lineWidth)
@@ -106,13 +121,16 @@ final class CanvasBackground: NSView {
                 ctx.strokePath()
             },
             releaseInfo: { info in
-                info?.deallocate()
+                guard let info else { return }
+                info.assumingMemoryBound(to: GridTileInfo.self).deinitialize(count: 1)
+                info.deallocate()
             }
         )
 
         // 传递 tileSize 给 callback
-        let infoPtr = UnsafeMutableRawPointer.allocate(byteCount: MemoryLayout<CGFloat>.size, alignment: MemoryLayout<CGFloat>.alignment)
-        infoPtr.storeBytes(of: tileSize, as: CGFloat.self)
+        let typed = UnsafeMutablePointer<GridTileInfo>.allocate(capacity: 1)
+        typed.initialize(to: GridTileInfo(size: tileSize, color: lineColor))
+        let infoPtr = UnsafeMutableRawPointer(typed)
 
         let patternBounds = CGRect(x: 0, y: 0, width: tileSize, height: tileSize)
 
@@ -127,4 +145,10 @@ final class CanvasBackground: NSView {
             callbacks: &callbacks
         )
     }
+}
+
+/// Payload handed to the grid CGPattern callback.
+private struct GridTileInfo {
+    let size: CGFloat
+    let color: CGColor
 }

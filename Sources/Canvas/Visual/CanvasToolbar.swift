@@ -101,12 +101,12 @@ struct CanvasToolbar: View {
                 .padding(.vertical, 5)
                 .background(
                     RoundedRectangle(cornerRadius: 10)
-                        .fill(.white)
+                        .fill(Theme.surface)
                         .shadow(color: .black.opacity(0.08), radius: 8, y: 2)
                 )
                 .overlay(
                     RoundedRectangle(cornerRadius: 10)
-                        .strokeBorder(Color(white: 0.9), lineWidth: 0.5)
+                        .strokeBorder(Theme.surfaceBorder, lineWidth: 0.5)
                 )
 
                 Spacer()
@@ -329,11 +329,11 @@ private struct FloatingToolButton: View {
         Button(action: action) {
             Image(systemName: icon)
                 .font(.system(size: 15, weight: .regular))
-                .foregroundStyle(isActive ? Color.accentColor : Color(white: 0.2))
+                .foregroundStyle(isActive ? Color.accentColor : Theme.icon)
                 .frame(width: 32, height: 28)
                 .background(
                     RoundedRectangle(cornerRadius: 6)
-                        .fill(isActive ? Color.accentColor.opacity(0.1) : (isHovered ? Color.black.opacity(0.06) : Color.clear))
+                        .fill(isActive ? Color.accentColor.opacity(0.1) : (isHovered ? Theme.hoverFill : Color.clear))
                 )
         }
         .buttonStyle(.plain)
@@ -366,12 +366,12 @@ private struct FloatingToolButton: View {
                     .padding(.vertical, 4)
                     .background(
                         RoundedRectangle(cornerRadius: 5)
-                            .fill(.white)
+                            .fill(Theme.surface)
                             .shadow(color: .black.opacity(0.12), radius: 4, y: 2)
                     )
                     .overlay(
                         RoundedRectangle(cornerRadius: 5)
-                            .stroke(Color(white: 0.88), lineWidth: 0.5)
+                            .stroke(Theme.divider, lineWidth: 0.5)
                     )
                     .fixedSize()
                     .offset(y: 34)
