@@ -28,6 +28,16 @@ enum Theme {
     static let iconFaintNS     = dynamic(light: NSColor(white: 0.50, alpha: 1), dark: NSColor(white: 0.58, alpha: 1))
     static let iconFaintestNS  = dynamic(light: NSColor(white: 0.70, alpha: 1), dark: NSColor(white: 0.45, alpha: 1))
 
+    static let defaultTextInk = "#1a1a1a"
+
+    static func textInkNS(_ hex: String) -> NSColor {
+        hex.lowercased() == defaultTextInk ? .labelColor : (NSColor(hex: hex) ?? .labelColor)
+    }
+
+    static func textInk(_ hex: String) -> Color {
+        Color(nsColor: textInkNS(hex))
+    }
+
     static let canvas        = Color(nsColor: canvasNS)
     static let surface       = Color(nsColor: surfaceNS)
     static let surfaceBorder = Color(nsColor: surfaceBorderNS)
