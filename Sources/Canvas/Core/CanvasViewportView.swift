@@ -369,9 +369,20 @@ final class CanvasViewportView: NSView {
         setup()
     }
 
+    override func viewDidChangeEffectiveAppearance() {
+        super.viewDidChangeEffectiveAppearance()
+        updateCanvasLayerColor()
+    }
+
+    private func updateCanvasLayerColor() {
+        effectiveAppearance.performAsCurrentDrawingAppearance {
+            layer?.backgroundColor = Theme.canvasNS.cgColor
+        }
+    }
+
     private func setup() {
         wantsLayer = true
-        layer?.backgroundColor = NSColor.white.cgColor
+        updateCanvasLayerColor()
         layerContentsRedrawPolicy = .onSetNeedsDisplay
         canDrawConcurrently = true
         allowedTouchTypes = [.indirect, .direct]

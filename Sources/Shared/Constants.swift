@@ -15,7 +15,7 @@ enum Constants {
     static let canvasMaxZoom: CGFloat = 3.0
     static let canvasZoomStep: CGFloat = 0.25
     static let canvasGridSpacing: CGFloat = 16
-    static let canvasGridLineColor = NSColor(white: 0.90, alpha: 1)
+    static var canvasGridLineColor: NSColor { Theme.gridLineNS }
     static let canvasGridLineWidth: CGFloat = 0.5
     static let ropeControlPointCount = 21
     static let ropeBendRatioMin: CGFloat = 1.08

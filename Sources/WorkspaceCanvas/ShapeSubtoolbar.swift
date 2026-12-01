@@ -52,12 +52,12 @@ struct ShapeSubtoolbar: View {
         .padding(.vertical, 5)
         .background(
             RoundedRectangle(cornerRadius: 10)
-                .fill(.white)
+                .fill(Theme.surface)
                 .shadow(color: .black.opacity(0.08), radius: 8, y: 2)
         )
         .overlay(
             RoundedRectangle(cornerRadius: 10)
-                .strokeBorder(Color(white: 0.9), lineWidth: 0.5)
+                .strokeBorder(Theme.surfaceBorder, lineWidth: 0.5)
         )
     }
 
@@ -68,7 +68,7 @@ struct ShapeSubtoolbar: View {
         } label: {
             Image(systemName: icon)
                 .font(.system(size: 13, weight: .regular))
-                .foregroundStyle(selectedSubtool == id ? Color.accentColor : Color(white: 0.2))
+                .foregroundStyle(selectedSubtool == id ? Color.accentColor : Theme.icon)
                 .frame(width: 28, height: 26)
                 .background(
                     RoundedRectangle(cornerRadius: 5)
@@ -129,7 +129,7 @@ struct ShapeSubtoolbar: View {
         Button { showStrokeStylePicker = true } label: {
             Image(systemName: "line.3.horizontal")
                 .font(.system(size: 13, weight: .regular))
-                .foregroundStyle(Color(white: 0.3))
+                .foregroundStyle(Theme.iconMuted)
                 .frame(width: 30, height: 26)
                 .contentShape(Rectangle())
         }
@@ -147,7 +147,7 @@ struct ShapeSubtoolbar: View {
         Button { showFillStylePicker = true } label: {
             Image(systemName: "square.on.square.dashed")
                 .font(.system(size: 13, weight: .regular))
-                .foregroundStyle(Color(white: 0.3))
+                .foregroundStyle(Theme.iconMuted)
                 .frame(width: 30, height: 26)
                 .contentShape(Rectangle())
         }
@@ -163,7 +163,7 @@ struct ShapeSubtoolbar: View {
 
     private var toolbarSeparator: some View {
         Rectangle()
-            .fill(Color(white: 0.88))
+            .fill(Theme.divider)
             .frame(width: 1, height: 18)
             .padding(.horizontal, 3)
     }

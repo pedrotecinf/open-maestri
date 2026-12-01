@@ -46,12 +46,12 @@ struct TextContextToolbar: View {
         .padding(.vertical, 5)
         .background(
             RoundedRectangle(cornerRadius: 10)
-                .fill(.white)
+                .fill(Theme.surface)
                 .shadow(color: .black.opacity(0.08), radius: 8, y: 2)
         )
         .overlay(
             RoundedRectangle(cornerRadius: 10)
-                .strokeBorder(Color(white: 0.9), lineWidth: 0.5)
+                .strokeBorder(Theme.surfaceBorder, lineWidth: 0.5)
         )
         .onAppear { localFontSize = fontSize }
         .onChange(of: fontSize) { newSize in localFontSize = newSize }
@@ -100,7 +100,7 @@ struct TextContextToolbar: View {
         Button { onFontWeight(weight) } label: {
             Text(label)
                 .font(.system(size: 13, weight: fontWeight_))
-                .foregroundStyle(isActive ? Color.accentColor : Color(white: 0.3))
+                .foregroundStyle(isActive ? Color.accentColor : Theme.iconMuted)
                 .frame(width: 28, height: 28)
                 .background(
                     RoundedRectangle(cornerRadius: 5)
@@ -122,7 +122,7 @@ struct TextContextToolbar: View {
         Button { onFontFamily(family) } label: {
             Text(label)
                 .font(font)
-                .foregroundStyle(isActive ? Color.accentColor : Color(white: 0.3))
+                .foregroundStyle(isActive ? Color.accentColor : Theme.iconMuted)
                 .frame(width: 36, height: 28)
                 .background(
                     RoundedRectangle(cornerRadius: 5)
@@ -139,7 +139,7 @@ struct TextContextToolbar: View {
         Button { NSFontManager.shared.orderFrontFontPanel(nil) } label: {
             Text("Aa")
                 .font(.system(size: 12))
-                .foregroundStyle(Color(white: 0.45))
+                .foregroundStyle(Theme.iconFaint)
                 .frame(width: 28, height: 28)
                 .contentShape(Rectangle())
         }
@@ -155,7 +155,7 @@ struct TextContextToolbar: View {
             Circle()
                 .fill(NoteColorPickerPopover.colorFromString(currentColor))
                 .frame(width: 18, height: 18)
-                .overlay(Circle().strokeBorder(Color(white: 0.7), lineWidth: 1))
+                .overlay(Circle().strokeBorder(Theme.iconFaintest, lineWidth: 1))
                 .frame(width: 30, height: 28)
                 .contentShape(Rectangle())
         }
@@ -179,7 +179,7 @@ struct TextContextToolbar: View {
 
     private var toolbarSeparator: some View {
         Rectangle()
-            .fill(Color(white: 0.88))
+            .fill(Theme.divider)
             .frame(width: 1, height: 18)
             .padding(.horizontal, 3)
     }

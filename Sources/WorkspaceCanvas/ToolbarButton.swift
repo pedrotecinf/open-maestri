@@ -15,11 +15,11 @@ struct ContextToolbarButton: View {
         Button(action: action) {
             Image(systemName: icon)
                 .font(.system(size: 13, weight: .regular))
-                .foregroundStyle(isHovered ? Color(white: 0.15) : Color(white: 0.35))
+                .foregroundStyle(isHovered ? Theme.iconStrong : Theme.iconMuted)
                 .frame(width: 30, height: 30)
                 .background(
                     RoundedRectangle(cornerRadius: 5)
-                        .fill(isHovered ? Color.black.opacity(0.05) : Color.clear)
+                        .fill(isHovered ? Theme.hoverFill : Color.clear)
                 )
                 .contentShape(Rectangle())
         }
@@ -52,12 +52,12 @@ struct ContextToolbarButton: View {
                     .padding(.vertical, 4)
                     .background(
                         RoundedRectangle(cornerRadius: 5)
-                            .fill(.white)
+                            .fill(Theme.surface)
                             .shadow(color: .black.opacity(0.12), radius: 4, y: 2)
                     )
                     .overlay(
                         RoundedRectangle(cornerRadius: 5)
-                            .stroke(Color(white: 0.88), lineWidth: 0.5)
+                            .stroke(Theme.divider, lineWidth: 0.5)
                     )
                     .fixedSize()
                     .offset(y: 34)

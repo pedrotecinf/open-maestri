@@ -32,7 +32,7 @@ struct CanvasMinimapPopover: View {
         return ZStack(alignment: .topLeading) {
             // 浅灰背景（画布区域）
             RoundedRectangle(cornerRadius: 8)
-                .fill(Color(white: 0.96))
+                .fill(Theme.well)
                 .frame(width: mapSize.width, height: mapSize.height)
 
             // 节点色块

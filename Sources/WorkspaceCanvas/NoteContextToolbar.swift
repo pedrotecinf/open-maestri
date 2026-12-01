@@ -69,12 +69,12 @@ struct NoteContextToolbar: View {
         .padding(.vertical, 5)
         .background(
             RoundedRectangle(cornerRadius: 10)
-                .fill(.white)
+                .fill(Theme.surface)
                 .shadow(color: .black.opacity(0.08), radius: 8, y: 2)
         )
         .overlay(
             RoundedRectangle(cornerRadius: 10)
-                .strokeBorder(Color(white: 0.9), lineWidth: 0.5)
+                .strokeBorder(Theme.surfaceBorder, lineWidth: 0.5)
         )
     }
 
@@ -82,7 +82,7 @@ struct NoteContextToolbar: View {
 
     private var toolbarSeparator: some View {
         Rectangle()
-            .fill(Color(white: 0.88))
+            .fill(Theme.divider)
             .frame(width: 1, height: 18)
             .padding(.horizontal, 3)
     }
@@ -94,7 +94,7 @@ struct NoteContextToolbar: View {
             Circle()
                 .fill(NoteColorPickerPopover.colorFromString(currentColor))
                 .frame(width: 18, height: 18)
-                .overlay(Circle().strokeBorder(Color(white: 0.7), lineWidth: 1))
+                .overlay(Circle().strokeBorder(Theme.iconFaintest, lineWidth: 1))
                 .frame(width: 30, height: 30)
                 .contentShape(Rectangle())
         }
@@ -261,7 +261,7 @@ struct NoteColorPickerPopover: View {
                 }
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 6)
-                .background(Color(white: 0.95))
+                .background(Theme.well)
                 .clipShape(RoundedRectangle(cornerRadius: 6))
             }
             .buttonStyle(.plain)
@@ -276,7 +276,7 @@ struct NoteColorPickerPopover: View {
             .frame(width: 28, height: 28)
             .overlay(
                 Circle().strokeBorder(
-                    selectedColor == preset.name ? Color.accentColor : Color(white: 0.8),
+                    selectedColor == preset.name ? Color.accentColor : Theme.swatchBorder,
                     lineWidth: selectedColor == preset.name ? 2 : 1
                 )
             )
@@ -423,12 +423,12 @@ struct NoteToolbarButton: View {
                     .padding(.vertical, 4)
                     .background(
                         RoundedRectangle(cornerRadius: 5)
-                            .fill(.white)
+                            .fill(Theme.surface)
                             .shadow(color: .black.opacity(0.12), radius: 4, y: 2)
                     )
                     .overlay(
                         RoundedRectangle(cornerRadius: 5)
-                            .strokeBorder(Color(white: 0.88), lineWidth: 0.5)
+                            .strokeBorder(Theme.divider, lineWidth: 0.5)
                     )
                     .fixedSize()
                     .offset(y: 36)
@@ -442,12 +442,12 @@ struct NoteToolbarButton: View {
     private var iconColor: Color {
         if isDestructive && isHovered { return .red }
         if isActive { return .accentColor }
-        return isHovered ? Color(white: 0.15) : Color(white: 0.35)
+        return isHovered ? Theme.iconStrong : Theme.iconMuted
     }
 
     private var backgroundFill: Color {
         if isDestructive && isHovered { return .red.opacity(0.08) }
         if isActive { return .accentColor.opacity(0.12) }
-        return isHovered ? Color.black.opacity(0.05) : Color.clear
+        return isHovered ? Theme.hoverFill : Color.clear
     }
 }

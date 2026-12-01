@@ -44,7 +44,7 @@ struct TextNodeSwiftUIView: View {
                 Text(content.text)
                     .font(resolvedFont)
                     .tracking(0.3)
-                    .foregroundStyle(Color(hex: content.color) ?? .primary)
+                    .foregroundStyle(Theme.textInk(content.color))
                     .padding(.horizontal, 8)
                     .padding(.vertical, 6)
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
@@ -127,7 +127,7 @@ struct TextFieldRepresentable: NSViewRepresentable {
         )
         let newFont = NSFont(descriptor: weightedDescriptor, size: size) ?? NSFont.systemFont(ofSize: size)
         if tf.font != newFont { tf.font = newFont }
-        let newColor = NSColor(hex: content.color) ?? NSColor.labelColor
+        let newColor = Theme.textInkNS(content.color)
         if tf.textColor != newColor { tf.textColor = newColor }
 
         // 编辑中：同步更新 field editor（NSTextView）的 typingAttributes，

@@ -293,7 +293,7 @@ final class ConnectionOverlayView: NSView {
             x: point.x - innerRadius, y: point.y - innerRadius,
             width: innerRadius * 2, height: innerRadius * 2
         )
-        NSColor.white.setFill()
+        Theme.canvasNS.setFill()
         NSBezierPath(ovalIn: innerRect).fill()
     }
 

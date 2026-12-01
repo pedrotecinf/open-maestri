@@ -10,6 +10,7 @@ struct Preferences: Codable, Equatable {
     var terminalFontFamily: String
     var terminalFontSize: CGFloat
     var terminalTheme: String           // "system"|"dark"|"light"|"dracula"|"solarized-dark"|"solarized-light"|"nord"|"one-dark"|"tokyo-night"
+    var appearance: String              // "system" | "light" | "dark"
     var canvasBackground: String        // "dotGrid" | "solid" | "transparent"
     var defaultNoteColor: String
     var preferredIDE: String            // "cursor" | "vscode" | "xcode"
@@ -35,6 +36,7 @@ struct Preferences: Codable, Equatable {
         self.terminalFontFamily = Constants.defaultFontFamily
         self.terminalFontSize = Constants.defaultFontSize
         self.terminalTheme = "dark"
+        self.appearance = "system"
         self.canvasBackground = "dotGrid"
         self.defaultNoteColor = Constants.noteDefaultColor
         self.preferredIDE = "cursor"
@@ -63,6 +65,7 @@ struct Preferences: Codable, Equatable {
         terminalFontFamily = try container.decodeIfPresent(String.self, forKey: .terminalFontFamily) ?? Constants.defaultFontFamily
         terminalFontSize = try container.decodeIfPresent(CGFloat.self, forKey: .terminalFontSize) ?? Constants.defaultFontSize
         terminalTheme = try container.decodeIfPresent(String.self, forKey: .terminalTheme) ?? "dark"
+        appearance = try container.decodeIfPresent(String.self, forKey: .appearance) ?? "system"
         canvasBackground = try container.decodeIfPresent(String.self, forKey: .canvasBackground) ?? "dotGrid"
         defaultNoteColor = try container.decodeIfPresent(String.self, forKey: .defaultNoteColor) ?? Constants.noteDefaultColor
         preferredIDE = try container.decodeIfPresent(String.self, forKey: .preferredIDE) ?? "cursor"

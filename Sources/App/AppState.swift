@@ -81,6 +81,7 @@ final class AppState {
                 needsRecovery = !stateData.cleanShutdown
                 recentWorkspaceIds = stateData.recentWorkspaceIds
                 preferences = prefs
+                AppearanceManager.apply(prefs.appearance)
                 manifest = man
             }
 

@@ -169,7 +169,7 @@ extension CanvasViewportView {
         )
         NSColor.systemBlue.setFill()
         NSBezierPath(ovalIn: connectorRect).fill()
-        NSColor.white.setFill()
+        Theme.canvasNS.setFill()
         let innerRadius: CGFloat = 2.5
         let innerRect = CGRect(
             x: fromPoint.x - innerRadius,
@@ -211,7 +211,7 @@ extension CanvasViewportView {
             NSColor.systemBlue.setFill()
             NSBezierPath(ovalIn: outerRect).fill()
             let innerRect = CGRect(x: pt.x - innerRadius, y: pt.y - innerRadius, width: innerRadius * 2, height: innerRadius * 2)
-            NSColor.white.setFill()
+            Theme.canvasNS.setFill()
             NSBezierPath(ovalIn: innerRect).fill()
         }
     }

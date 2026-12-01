@@ -110,7 +110,7 @@ struct PortalNavBarView: View {
             .frame(height: 28)
             .background(
                 Capsule()
-                    .fill(Color.white)
+                    .fill(Theme.surface)
                     .shadow(color: .black.opacity(0.06), radius: 2, y: 1)
             )
 
@@ -150,7 +150,7 @@ struct PortalURLField: View {
         .frame(height: 28)
         .background(
             Capsule()
-                .fill(Color.white)
+                .fill(Theme.surface)
                 .shadow(color: .black.opacity(0.06), radius: 2, y: 1)
         )
     }
@@ -263,14 +263,14 @@ struct PortalEmptyStateView: View {
         VStack(spacing: 10) {
             Image(systemName: "globe")
                 .font(.system(size: 36, weight: .thin))
-                .foregroundStyle(Color(white: 0.7))
+                .foregroundStyle(Theme.iconFaintest)
 
             Text("portal.empty_state")
                 .font(.system(size: 13))
-                .foregroundStyle(Color(white: 0.55))
+                .foregroundStyle(Theme.iconFaint)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color(white: 0.97))
+        .background(Theme.well)
     }
 }
 

@@ -164,12 +164,12 @@ struct WorkspaceCanvasView: View {
                     .padding(.vertical, 5)
                     .background(
                         RoundedRectangle(cornerRadius: 10)
-                            .fill(.white)
+                            .fill(Theme.surface)
                             .shadow(color: .black.opacity(0.08), radius: 8, y: 2)
                     )
                     .overlay(
                         RoundedRectangle(cornerRadius: 10)
-                            .strokeBorder(Color(white: 0.9), lineWidth: 0.5)
+                            .strokeBorder(Theme.surfaceBorder, lineWidth: 0.5)
                     )
                     .fixedSize()
                     .padding(.bottom, 36)
