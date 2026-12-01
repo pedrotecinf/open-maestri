@@ -69,7 +69,6 @@ final class CanvasBackground: NSView {
         if let cached = cachedPattern, cachedPatternZoom == zoom, cachedPatternDark == dark {
             pattern = cached
         } else {
-            // Resolve the adaptive grid colour now: the pattern callback runs outside any appearance context.
             var lineColor = Constants.canvasGridLineColor.cgColor
             effectiveAppearance.performAsCurrentDrawingAppearance {
                 lineColor = Constants.canvasGridLineColor.cgColor
@@ -147,7 +146,6 @@ final class CanvasBackground: NSView {
     }
 }
 
-/// Payload handed to the grid CGPattern callback.
 private struct GridTileInfo {
     let size: CGFloat
     let color: CGColor
